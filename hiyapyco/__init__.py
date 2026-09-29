@@ -26,6 +26,7 @@ import io
 import copy
 import yaml
 from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined, TemplateError
+from jinja2.sandbox import SandboxedEnvironment
 
 from . import odyldo
 
@@ -58,7 +59,7 @@ strTypes = (str)
 listTypes = (list, tuple)
 
 # you may set this to something suitable for you
-jinja2env = Environment(undefined=Undefined)
+jinja2env = SandboxedEnvironment(undefined=Undefined)
 
 METHODS = { 'METHOD_SIMPLE':0x0001, 'METHOD_MERGE':0x0002, 'METHOD_SUBSTITUTE':0x0003, }
 METHOD_SIMPLE = METHODS['METHOD_SIMPLE']

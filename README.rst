@@ -199,7 +199,7 @@ The default jinja2.Environment for the interpolation is
 
 ::
 
-    hiyapyco.jinja2env = Environment(undefined=Undefined)
+    hiyapyco.jinja2env = SandboxedEnvironment(undefined=Undefined)
 
 This means that undefined vars will be ignored and replaced with a empty
 string.
@@ -218,7 +218,8 @@ If you like to keep the undefined var as string but raise no error, use
 ::
 
     from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined
-    hiyapyco.jinja2env = Environment(undefined=DebugUndefined)
+    from jinja2.sandbox import SandboxedEnvironment
+    hiyapyco.jinja2env = SandboxedEnvironment(undefined=DebugUndefined)
 
 use jinja2 StrictUndefined
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -228,7 +229,8 @@ If you like to raise a error on undefined vars, use
 ::
 
     from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined
-    hiyapyco.jinja2env = Environment(undefined=StrictUndefined)
+    from jinja2.sandbox import SandboxedEnvironment
+    hiyapyco.jinja2env = SandboxedEnvironment(undefined=StrictUndefined)
 
 This will raise a ``hiyapyco.HiYaPyCoImplementationException`` wrapped
 arround the ``jinja2.UndefinedError`` pointing at the string causing the
