@@ -11,12 +11,8 @@ jobs:
     strategy:
       matrix:
         distro:
-          - debian11
-          - debian12
           - debian13
         python-version:
-          - '3.9'
-          - '3.11'
           - '3.13.5'
     steps:
     - name: checkout
