@@ -138,7 +138,28 @@ kwargs
    -  ``hiyapyco.METHOD_MERGE``: perform a deep merge
    -  ``hiyapyco.METHOD_SUBSTITUTE``: perform a merge w/ lists substituted (unsupported)
 
--  ``mergelists``: boolean : try to merge lists of dict (default: ``True``)
+-  ``mergelists``: boolean : with ``METHOD_MERGE``, merge dictionaries at the
+   same list position when they share at least one key (default: ``True``). Set it to
+   ``False`` to append incoming list entries that are dictionaries.
+
+   For example, two cloud-init files may each define a ``users`` list.
+   With ``mergelists=True``, entries at the same position that both
+   contain a ``name`` key are merged, even if the users have different
+   names. The incoming name takes precedence. Use ``mergelists=False`` to
+   keep entries from both files:
+
+   .. code:: python
+
+       import hiyapyco
+
+       base = "users:\n  - name: alice\n    shell: /bin/bash\n"
+       overlay = "users:\n  - name: bob\n    shell: /bin/zsh\n"
+       config = hiyapyco.load(
+           [base, overlay],
+           method=hiyapyco.METHOD_MERGE,
+           mergelists=False,
+       )
+       assert [user["name"] for user in config["users"]] == ["alice", "bob"]
 
 -  ``none_behavior``: bit (one of the listed below):
 
