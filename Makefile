@@ -114,7 +114,7 @@ pybuild:
 	@echo "$@ done"
 
 twinecheckdist:
-	twine check dist/HiYaPyCo-*.tar.gz
+	twine check dist/hiyapyco-*.tar.gz
 	@echo "$@ done"
 
 pypi: pybuild twinecheckdist
