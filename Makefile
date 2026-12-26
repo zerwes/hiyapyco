@@ -186,9 +186,11 @@ debrepo: deb
 
 rpm: gpg-agent
 	mkdir -p release/rpm/noarch
-	python setup.py bdist_rpm --binary-only \
+	sed "s/name='HiYaPyCo'/name='hiyapyco'/g" setup.py > setuprpm.py
+	python setuprpm.py bdist_rpm --binary-only \
 		--doc-files README.rst --requires python-yaml,python-jinja2 \
 		-d release/rpm/noarch
+	rm setuprpm.py
 	for f in release/rpm/noarch/*.rpm; do \
 		echo "rpmsign $f ..."; \
 		rm -f $$f.sig; \

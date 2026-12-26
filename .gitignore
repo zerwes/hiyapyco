@@ -9,6 +9,7 @@
 
 build
 HiYaPyCo.egg-info
+hiyapyco.egg-info
 dist
 deb_dist
 hiyapyco_0.1.0-1_amd64.build
