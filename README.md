@@ -37,65 +37,75 @@ changes. Tested versions:
 
 A simple example:
 
-    import hiyapyco
-    conf = hiyapyco.load('yamlfile1' [,'yamlfile2' [,'yamlfile3' [...]]] [,kwargs])
-    print(hiyapyco.dump(conf, default_flow_style=False))
+```python
+import hiyapyco
+conf = hiyapyco.load('yamlfile1' [,'yamlfile2' [,'yamlfile3' [...]]] [,kwargs])
+print(hiyapyco.dump(conf, default_flow_style=False))
+```
 
 ### real life example
 
 `yaml1.yaml`:
 
-    ---
-    first: first element
-    second: xxx
-    deep:
-        k1:
-            - 1
-            - 2
+```yaml
+---
+first: first element
+second: xxx
+deep:
+    k1:
+        - 1
+        - 2
+```
 
 `yaml2.yaml`:
 
-    ---
-    second: again {{ first }}
-    deep:
-        k1:
-            - 4
-            - 6
-        k2:
-            - 3
-            - 6
+```yaml
+---
+second: again {{ first }}
+deep:
+    k1:
+        - 4
+        - 6
+    k2:
+        - 3
+        - 6
+```
 
 load \...
 
-    >>> import pprint
-    >>> import hiyapyco
-    >>> conf = hiyapyco.load('yaml1.yaml', 'yaml2.yaml', method=hiyapyco.METHOD_MERGE, interpolate=True, failonmissingfiles=True)
-    >>> pprint.PrettyPrinter(indent=4).pprint(conf)
-    {   'deep': {   'k1': [1, 2, 4, 6], 'k2': [3, 6]},
-        'first': u'first element',
-        'ma': {   'ones': u'12', 'sum': u'22'},
-        'second': u'again first element'}
+```python
+>>> import pprint
+>>> import hiyapyco
+>>> conf = hiyapyco.load('yaml1.yaml', 'yaml2.yaml', method=hiyapyco.METHOD_MERGE, interpolate=True, failonmissingfiles=True)
+>>> pprint.PrettyPrinter(indent=4).pprint(conf)
+{   'deep': {   'k1': [1, 2, 4, 6], 'k2': [3, 6]},
+    'first': u'first element',
+    'ma': {   'ones': u'12', 'sum': u'22'},
+    'second': u'again first element'}
+```
 
 ### real life example using yaml documents as strings
 
-    >>> import hiyapyco
-    >>> y1="""
-    ... yaml: 1
-    ... y:
-    ...   y1: abc
-    ...   y2: xyz
-    ... """
-    >>> y2="""
-    ... yaml: 2
-    ... y:
-    ...   y2: def
-    ...   y3: XYZ
-    ... """
-    >>> conf = hiyapyco.load([y1, y2], method=hiyapyco.METHOD_MERGE)
-    >>> print (conf)
-    OrderedDict([('yaml', 2), ('y', OrderedDict([('y1', 'abc'), ('y2', 'def'), ('y3', 'XYZ')]))])
-    >>> hiyapyco.dump(conf, default_flow_style=True)
-    '{yaml: 2, y: {y1: abc, y2: def, y3: XYZ}}\n'
+```python
+>>> import hiyapyco
+>>> y1="""
+... yaml: 1
+... y:
+...   y1: abc
+...   y2: xyz
+... """
+>>> y2="""
+... yaml: 2
+... y:
+...   y2: def
+...   y3: XYZ
+... """
+>>> conf = hiyapyco.load([y1, y2], method=hiyapyco.METHOD_MERGE)
+>>> print (conf)
+OrderedDict([('yaml', 2), ('y', OrderedDict([('y1', 'abc'), ('y2', 'def'), ('y3', 'XYZ')]))])
+>>> hiyapyco.dump(conf, default_flow_style=True)
+'{yaml: 2, y: {y1: abc, y2: def, y3: XYZ}}\n'
+```
 
 ### args
 
@@ -161,7 +171,9 @@ Dumper aka. ODYLDo
 
 The default jinja2.Environment for the interpolation is
 
-    hiyapyco.jinja2env = Environment(undefined=Undefined)
+```python
+hiyapyco.jinja2env = Environment(undefined=Undefined)
+```
 
 This means that undefined vars will be ignored and replaced with a empty
 string.
@@ -175,15 +187,19 @@ set `hiyapyco.jinja2env` **before** calling `hiyapyco.load`!
 
 If you like to keep the undefined var as string but raise no error, use
 
-    from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined
-    hiyapyco.jinja2env = Environment(undefined=DebugUndefined)
+```python
+from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined
+hiyapyco.jinja2env = Environment(undefined=DebugUndefined)
+```
 
 #### use jinja2 StrictUndefined
 
 If you like to raise a error on undefined vars, use
 
-    from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined
-    hiyapyco.jinja2env = Environment(undefined=StrictUndefined)
+```python
+from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined
+hiyapyco.jinja2env = Environment(undefined=StrictUndefined)
+```
 
 This will raise a `hiyapyco.HiYaPyCoImplementationException` wrapped
 arround the `jinja2.UndefinedError` pointing at the string causing the
@@ -216,38 +232,46 @@ on loading dicts from a yaml file.**
 
 <https://github.com/zerwes/hiyapyco>
 
-    git clone https://github.com/zerwes/hiyapyco
-    cd hiyapyco
-    sudo python setup.py install
-    # or
-    sudo pip install .
+```shell
+git clone https://github.com/zerwes/hiyapyco
+cd hiyapyco
+sudo python setup.py install
+# or
+sudo pip install .
+```
 
 ### pip
 
 Install the latest wheel package using:
 
-    pip install HiYaPyCo
+```shell
+pip install HiYaPyCo
+```
 
 ### debian packages
 
 on trixie aka. debian 13 you can just run:
 
-    apt-get install python3-hiyapyco
+```shell
+apt-get install python3-hiyapyco
+```
 
 install the latest debian packages from
 <http://repo.zero-sys.net/hiyapyco>:
 
-    # create the sources list file:
-    sudo echo 'deb [signed-by=/usr/share/keyrings/hiyapyco.gpg] http://repo.zero-sys.net/hiyapyco/deb ./' > /etc/apt/sources.list.d/hiyapyco.list
+```shell
+# create the sources list file:
+sudo echo 'deb [signed-by=/usr/share/keyrings/hiyapyco.gpg] http://repo.zero-sys.net/hiyapyco/deb ./' > /etc/apt/sources.list.d/hiyapyco.list
 
-    # import the key:
-    wget -O- wget https://repo.zero-sys.net/77DE7FB4.asc -O - | gpg --dearmor | sudo tee /usr/share/keyrings/hiyapyco.gpg  > /dev/null
+# import the key:
+wget -O- wget https://repo.zero-sys.net/77DE7FB4.asc -O - | gpg --dearmor | sudo tee /usr/share/keyrings/hiyapyco.gpg  > /dev/null
 
-    # apt tasks:
-    gpg --armor --export 77DE7FB4 | sudo tee /etc/apt/trusted.gpg.d/hiyapyco.asc
-    # install:
-    sudo apt-get update
-    sudo apt-get install python3-hiyapyco
+# apt tasks:
+gpg --armor --export 77DE7FB4 | sudo tee /etc/apt/trusted.gpg.d/hiyapyco.asc
+# install:
+sudo apt-get update
+sudo apt-get install python3-hiyapyco
+```
 
 a ansible playbook exists:
 <https://github.com/zerwes/ansible-role-hiyapyco>
