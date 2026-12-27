@@ -24,11 +24,7 @@ jobs:
     - name: install build deps
       run: |
         sudo apt-get update
-        sudo apt install python3-all pylint python3-wheel python3-setuptools python3-build python3-virtualenv dh-python debhelper lintian python3-restructuredtext-lint python3-semantic-version createrepo-c twine python3-yaml python3-jinja2 make
-    #- name: Install dependencies for ${{ matrix.python-version }}
-    #  run: |
-    #    sudo pip3 install setuptools build wheel ujson pip virtualenv
-    #    sudo pip3 install pylint PyYAML Jinja2
+        sudo apt install python3-all pylint python3-wheel python3-setuptools python3-build python3-virtualenv dh-python debhelper lintian markdownlint python3-semantic-version createrepo-c twine python3-yaml python3-jinja2 make
     - name: test install with virtualenv and run some tests
       run: PYVERSIONS=python${{ matrix.python-version }} make testinstallvirtualenv
     - name: test readme
