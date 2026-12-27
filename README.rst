@@ -339,6 +339,15 @@ See
 Changelog
 ---------
 
+0.7.1
+~~~~~~
+
+IMPROVED: build and release
+
+IMPLEMENTED: NONE_BEHAVIOR_EMPTY_DICT (PR #84)
+
+FIXED: Value-Type Overwriting Fails in hiyapyco Merge (PR #100)
+
 0.7.0
 ~~~~~~
 
