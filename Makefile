@@ -44,7 +44,7 @@ pylint:
 
 testreadme:
 	# requires markdownlint
-	mdl README.md
+	mdl -s .mdl.rb README.md
 
 test:
 	# requires python3-semantic-version
