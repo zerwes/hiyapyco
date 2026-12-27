@@ -191,7 +191,7 @@ rpm: gpg-agent
 	mkdir -p release/rpm/noarch
 	sed "s/name='HiYaPyCo'/name='hiyapyco'/g" setup.py > setuprpm.py
 	python setuprpm.py bdist_rpm --binary-only \
-		--doc-files README.rst --requires python-yaml,python-jinja2 \
+		--doc-files README.md --requires python-yaml,python-jinja2 \
 		-d release/rpm/noarch
 	rm setuprpm.py
 	for f in release/rpm/noarch/*.rpm; do \
@@ -251,8 +251,8 @@ testdebversion:
 		fi
 
 testchangelogversion:
-	@if $$(dpkg --compare-versions $$(sed -e '/^Changelog$$/,+3!d' README.rst | sed '4!d') lt $(HIYAPYCOVERSION)); then \
-		echo "please add $(HIYAPYCOVERSION) section to the Changelog in README.rst"; \
+	@if $$(dpkg --compare-versions $$(sed -e '/^Changelog$$/,+3!d' README.md | sed '4!d') lt $(HIYAPYCOVERSION)); then \
+		echo "please add $(HIYAPYCOVERSION) section to the Changelog in README.md"; \
 		false; \
 		fi
 
