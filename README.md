@@ -59,7 +59,7 @@ A simple example:
     second: again {{ first }}
     deep:
         k1:
-            - 4 
+            - 4
             - 6
         k2:
             - 3
