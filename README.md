@@ -17,21 +17,21 @@ The goal was to have something similar to puppets hiera
 
 ## Key Features
 
--   hierarchical overlay of multiple YAML files
--   multiple merge methods for hierarchical YAML files
--   variable interpolation using jinja2
+- hierarchical overlay of multiple YAML files
+- multiple merge methods for hierarchical YAML files
+- variable interpolation using jinja2
 
 ## Requirements
 
--   PyYAML aka. python3-yaml
--   Jinja2 aka. python3-jinja2
+- PyYAML aka. python3-yaml
+- Jinja2 aka. python3-jinja2
 
 ### Python Version
 
 HiYaPyCo was designed to run on current major python versions without
 changes. Tested versions:
 
--   3.13
+- 3.13
 
 ## Usage
 
@@ -41,7 +41,7 @@ A simple example:
     conf = hiyapyco.load('yamlfile1' [,'yamlfile2' [,'yamlfile3' [...]]] [,kwargs])
     print(hiyapyco.dump(conf, default_flow_style=False))
 
-### real life example:
+### real life example
 
 `yaml1.yaml`:
 
@@ -104,45 +104,45 @@ strings or list of strings.
 
 ### kwargs
 
--   `method`: bit (one of the listed below):
-    -   `hiyapyco.METHOD_SIMPLE`: replace values (except for lists a
+- `method`: bit (one of the listed below):
+  - `hiyapyco.METHOD_SIMPLE`: replace values (except for lists a
         simple merge is performed) (default method)
-    -   `hiyapyco.METHOD_MERGE`: perform a deep merge
-    -   `hiyapyco.METHOD_SUBSTITUTE`: perform a merge w/ lists
+  - `hiyapyco.METHOD_MERGE`: perform a deep merge
+  - `hiyapyco.METHOD_SUBSTITUTE`: perform a merge w/ lists
         substituted (unsupported)
--   `mergelists`: boolean : try to merge lists of dict (default: `True`)
--   `none_behavior`: bit (one of the listed below):
-    -   `hiyapyco.NONE_BEHAVIOR_DEFAULT`: attempt to merge the value
+- `mergelists`: boolean : try to merge lists of dict (default: `True`)
+- `none_behavior`: bit (one of the listed below):
+  - `hiyapyco.NONE_BEHAVIOR_DEFAULT`: attempt to merge the value
         with `None` and fail if this is not possible (default method)
-    -   `hiyapyco.NONE_BEHAVIOR_OVERRIDE`: `None` always overrides any
+  - `hiyapyco.NONE_BEHAVIOR_OVERRIDE`: `None` always overrides any
         other value.
-    -   `hiyapyco.NONE_BEHAVIOR_IGNORE`: `None` will always be ignored
+  - `hiyapyco.NONE_BEHAVIOR_IGNORE`: `None` will always be ignored
         and the original value preserved.
--   `interpolate`: boolean : perform interpolation after the merge
+- `interpolate`: boolean : perform interpolation after the merge
     (default: `False`)
--   `castinterpolated`: boolean : try to perform a *best possible match*
+- `castinterpolated`: boolean : try to perform a *best possible match*
     cast for interpolated strings (default: `False`)
--   `usedefaultyamlloader`: boolean : force the usage of the default
+- `usedefaultyamlloader`: boolean : force the usage of the default
     *PyYAML* loader/dumper instead of *HiYaPyCo*s implementation of a
     OrderedDict loader/dumper (see: Ordered Dict Yaml Loader / Dumper
     aka. ODYLDo) (default: `False`)
--   `dereferenceyamlanchors`: boolean : dereference yaml anchors and use
+- `dereferenceyamlanchors`: boolean : dereference yaml anchors and use
     a copy (default: `True`)
--   `encoding`: string : encoding used to read yaml files (default:
+- `encoding`: string : encoding used to read yaml files (default:
     `utf-8`)
--   `failonmissingfiles`: boolean : fail if a supplied YAML file can not
+- `failonmissingfiles`: boolean : fail if a supplied YAML file can not
     be found (default: `True`)
--   `loglevel`: int : loglevel for the hiyapyco logger; should be one of
+- `loglevel`: int : loglevel for the hiyapyco logger; should be one of
     the valid levels from `logging`: \'WARN\', \'ERROR\', \'DEBUG\',
     \'INFO\', \'WARNING\', \'CRITICAL\', \'NOTSET\' (default: default of
     `logging`)
--   `loglevelmissingfiles`: int : one of the valid levels from
+- `loglevelmissingfiles`: int : one of the valid levels from
     `logging`: \'WARN\', \'ERROR\', \'DEBUG\', \'INFO\', \'WARNING\',
     \'CRITICAL\', \'NOTSET\' (default: `logging.ERROR` if
     `failonmissingfiles = True`, else `logging.WARN`)
--   `mergeoverride`: optional function to customize merge for primitive
+- `mergeoverride`: optional function to customize merge for primitive
     values (see [PR #76](https://github.com/zerwes/hiyapyco/pull/76).)
--   `loader_callback`: optional custom callback function to load yaml
+- `loader_callback`: optional custom callback function to load yaml
     files. The callback function shall behave like `yaml.load_all` from
     PyYAML, taking a IO stream as input and returning a list of objects.
     Using this method, for example
@@ -285,8 +285,7 @@ FIXED: Value-Type Overwriting Fails in hiyapyco Merge (PR #100)
 
 ### 0.7.0
 
-MERGED: allow custom yaml loaders as callback functions by \@grst (PR
-#77)
+MERGED: allow custom yaml loaders as callback functions by \@grst (PR #77)
 
 MERGED: implement none-behavior strategies by \@grst (PR #78)
 
@@ -380,8 +379,8 @@ Improved: dump
 
 Merged:
 
--   flatten mapping from Chris Petersen <geek@ex-nerd.com>
--   arch linux package info from Peter Crighton <git@petercrighton.de>
+- flatten mapping from Chris Petersen <geek@ex-nerd.com>
+- arch linux package info from Peter Crighton <git@petercrighton.de>
 
 ### 0.4.6
 
@@ -395,8 +394,8 @@ FIXED: issues #9 and #11
 
 deb packages:
 
--   removed support for python 2.6
--   include examples as doc
+- removed support for python 2.6
+- include examples as doc
 
 ### 0.4.3
 
