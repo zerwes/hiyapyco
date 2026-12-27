@@ -15,7 +15,7 @@ HIYAPYCOVERSION=$(shell PYTHONPATH=$(PYTHONPATH)/hiyapyco:$(PYTHONPATH) python -
 export GPGKEY=C9B1F13E67CAB37AE6D132134C2B4A1677DE7FB4
 
 # requirements
-# apt install python3-build python3-restructuredtext-lint python3-semantic-version dh-python debhelper devscripts python3-all lintian createrepo-c twine
+# apt install python3-build markdownlint python3-semantic-version dh-python debhelper devscripts python3-all lintian createrepo-c twine
 
 # FIXME: why this hack! w/ -p
 DPKGBUILDPKGVERSION = $(shell dpkg-buildpackage --version | sed '1!d;s/^.* //g;s/\.$//g')
@@ -43,8 +43,8 @@ pylint:
 	pylint --class-naming-style=any --disable=fixme,pointless-string-statement,missing-module-docstring,unnecessary-pass,logging-not-lazy,global-statement,invalid-name,raise-missing-from,consider-merging-isinstance,too-many-nested-blocks,consider-using-f-string,deprecated-module hiyapyco/__init__.py
 
 testreadme:
-	# requires python3-restructuredtext-lint
-	rst-lint README.rst
+	# requires markdownlint
+	mdl README.md
 
 test:
 	# requires python3-semantic-version
