@@ -21,18 +21,16 @@ jobs:
       uses: actions/setup-python@v2
       with:
         python-version: ${{ matrix.python-version }}
-    - name: Install dependencies for ${{ matrix.python-version }}
-      run: |
-        sudo pip3 install setuptools build wheel ujson pip virtualenv
-        sudo pip3 install pylint PyYAML Jinja2
-    - name: Install make
-      run: sudo apt-get install make
-    - name: test install with virtualenv and run some tests
-      run: PYVERSIONS=python${{ matrix.python-version }} make testinstallvirtualenv
     - name: install build deps
       run: |
         sudo apt-get update
-        sudo apt install python3-all python3-virtualenv dh-python debhelper lintian python3-restructuredtext-lint
+        sudo apt install python3-all pylint python3-wheel python3-setuptools python3-build python3-virtualenv dh-python debhelper lintian python3-restructuredtext-lint python3-semantic-version createrepo-c twine python3-yaml python3-jinja2 make
+    #- name: Install dependencies for ${{ matrix.python-version }}
+    #  run: |
+    #    sudo pip3 install setuptools build wheel ujson pip virtualenv
+    #    sudo pip3 install pylint PyYAML Jinja2
+    - name: test install with virtualenv and run some tests
+      run: PYVERSIONS=python${{ matrix.python-version }} make testinstallvirtualenv
     - name: test readme
       run: make testreadme
     - name: test building deb package
