@@ -323,6 +323,12 @@ the Free Software Foundation. See
 
 ## Changelog
 
+### 0.8.0
+
+SECURITY: fixed GHSA-4h2c-rwcf-w8wv
+
+CHANGES: migrated README from rst to markdown
+
 ### 0.7.1
 
 IMPROVED: build and release

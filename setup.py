@@ -8,7 +8,7 @@ from setuptools import setup
 basepath = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.dirname(basepath))
 
-HIYAPYCOVERSION='0.7.1'
+HIYAPYCOVERSION='0.8.0'
 
 long_description = open('README.md').read()
 
