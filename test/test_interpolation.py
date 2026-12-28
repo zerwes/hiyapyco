@@ -6,6 +6,7 @@ import logging
 import platform
 
 from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined, UndefinedError
+from jinja2.sandbox import SandboxedEnvironment
 
 basepath = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.dirname(basepath))
@@ -56,7 +57,7 @@ logger.info('test more interpolation ... %s' % t)
 assert t == [{'a': 'A', 'b': '', 'c': 'ALI BABA'}, {'a': 'B', 'b': 'again first element', 'c': 'C & {{ m.0.a }}'}, {'a': 'C & A', 'b': 'cc', 'c': 'ccc'}]
 
 logger.info('test StrictUndefined ...')
-hiyapyco.jinja2env = Environment(undefined=StrictUndefined)
+hiyapyco.jinja2env = SandboxedEnvironment(undefined=StrictUndefined)
 try:
     conf = hiyapyco.HiYaPyCo(
         os.path.join(basepath, 'interpolate.yaml'),
@@ -72,7 +73,7 @@ except hiyapyco.HiYaPyCoImplementationException as e:
 
 
 logger.info('test DebugUndefined ...')
-hiyapyco.jinja2env = Environment(undefined=DebugUndefined)
+hiyapyco.jinja2env = SandboxedEnvironment(undefined=DebugUndefined)
 conf = hiyapyco.load(
         os.path.join(basepath, 'interpolate.yaml'),
         method=hiyapyco.METHOD_SIMPLE,

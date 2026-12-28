@@ -6,6 +6,7 @@ import logging
 import platform
 
 from jinja2 import Environment, Undefined, DebugUndefined, StrictUndefined, UndefinedError
+from jinja2.sandbox import SandboxedEnvironment
 
 basepath = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.dirname(basepath))
@@ -47,7 +48,7 @@ assert source_bindDN == 'cn=Administrator,%s' % source_baseDN
 
 
 logger.info('test odict interploation using default yaml and StrictUndefined ...')
-hiyapyco.jinja2env = Environment(undefined=StrictUndefined)
+hiyapyco.jinja2env = SandboxedEnvironment(undefined=StrictUndefined)
 # this should NOT raise a UndefinedError, but interpolation will fail!
 conf = hiyapyco.load(
     os.path.join(basepath, 'odict.yaml'),
