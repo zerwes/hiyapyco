@@ -105,7 +105,7 @@ clean: distclean
 
 distclean:
 	python setup.py clean
-	rm -rf release dist build HiYaPyCo.egg-info
+	rm -rf release dist build HiYaPyCo.egg-info hiyapyco.egg-info
 	find . -type f -name \*.pyc -exec rm -v {} \;
 
 # requires apt install python3-build
