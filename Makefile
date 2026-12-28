@@ -251,7 +251,7 @@ testdebversion:
 		fi
 
 testchangelogversion:
-	@if $$(dpkg --compare-versions $$(sed -e '/^Changelog$$/,+3!d' README.md | sed '4!d') lt $(HIYAPYCOVERSION)); then \
+	@if $$(dpkg --compare-versions $$(sed -e '/^## Changelog$$/,+3!d; 1d; /^###/!d; s/^#* *//g' README.md | head -1) lt $(HIYAPYCOVERSION)); then \
 		echo "please add $(HIYAPYCOVERSION) section to the Changelog in README.md"; \
 		false; \
 		fi
