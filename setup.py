@@ -8,9 +8,9 @@ from setuptools import setup
 basepath = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.dirname(basepath))
 
-HIYAPYCOVERSION='0.7.0'
+HIYAPYCOVERSION='0.7.1'
 
-long_description = open('README.rst').read()
+long_description = open('README.md').read()
 
 installrequires = [
     'PyYAML<7',
@@ -22,7 +22,7 @@ setup(name='HiYaPyCo',
     version=HIYAPYCOVERSION,
     description='Hierarchical Yaml Python Config',
     long_description="%s" % long_description,
-    long_description_content_type='text/x-rst',
+    long_description_content_type='text/markdown',
     author='Klaus Zerwes zero-sys.net',
     author_email='zerwes@users.noreply.github.com',
     url='https://github.com/zerwes/hiyapyco',

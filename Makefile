@@ -14,6 +14,9 @@ HIYAPYCOVERSION=$(shell PYTHONPATH=$(PYTHONPATH)/hiyapyco:$(PYTHONPATH) python -
 
 export GPGKEY=C9B1F13E67CAB37AE6D132134C2B4A1677DE7FB4
 
+# requirements
+# apt install python3-build markdownlint python3-semantic-version dh-python debhelper devscripts python3-all lintian createrepo-c twine
+
 # FIXME: why this hack! w/ -p
 DPKGBUILDPKGVERSION = $(shell dpkg-buildpackage --version | sed '1!d;s/^.* //g;s/\.$//g')
 DPKGBUILDPKGSIGNARG = $(shell dpkg --compare-versions $DPKGBUILDPKGVERSION lt 1.17.26 && echo "-p'gpg --use-agent'")
@@ -40,8 +43,8 @@ pylint:
 	pylint --class-naming-style=any --disable=fixme,pointless-string-statement,missing-module-docstring,unnecessary-pass,logging-not-lazy,global-statement,invalid-name,raise-missing-from,consider-merging-isinstance,too-many-nested-blocks,consider-using-f-string,deprecated-module hiyapyco/__init__.py
 
 testreadme:
-	# requires python3-restructuredtext-lint
-	rst-lint README.rst
+	# requires markdownlint
+	mdl -s .mdl.rb README.md
 
 test:
 	# requires python3-semantic-version
@@ -102,7 +105,7 @@ clean: distclean
 
 distclean:
 	python setup.py clean
-	rm -rf release dist build HiYaPyCo.egg-info
+	rm -rf release dist build HiYaPyCo.egg-info hiyapyco.egg-info
 	find . -type f -name \*.pyc -exec rm -v {} \;
 
 # requires apt install python3-build
@@ -111,7 +114,7 @@ pybuild:
 	@echo "$@ done"
 
 twinecheckdist:
-	twine check dist/HiYaPyCo-*.tar.gz
+	twine check dist/hiyapyco-*.tar.gz
 	@echo "$@ done"
 
 pypi: pybuild twinecheckdist
@@ -186,9 +189,11 @@ debrepo: deb
 
 rpm: gpg-agent
 	mkdir -p release/rpm/noarch
-	python setup.py bdist_rpm --binary-only \
-		--doc-files README.rst --requires python-yaml,python-jinja2 \
+	sed "s/name='HiYaPyCo'/name='hiyapyco'/g" setup.py > setuprpm.py
+	python setuprpm.py bdist_rpm --binary-only \
+		--doc-files README.md --requires python-yaml,python-jinja2 \
 		-d release/rpm/noarch
+	rm setuprpm.py
 	for f in release/rpm/noarch/*.rpm; do \
 		echo "rpmsign $f ..."; \
 		rm -f $$f.sig; \
@@ -246,8 +251,8 @@ testdebversion:
 		fi
 
 testchangelogversion:
-	@if $$(dpkg --compare-versions $$(sed -e '/^Changelog$$/,+3!d' README.rst | sed '4!d') lt $(HIYAPYCOVERSION)); then \
-		echo "please add $(HIYAPYCOVERSION) section to the Changelog in README.rst"; \
+	@if $$(dpkg --compare-versions $$(sed -e '/^Changelog$$/,+3!d' README.md | sed '4!d') lt $(HIYAPYCOVERSION)); then \
+		echo "please add $(HIYAPYCOVERSION) section to the Changelog in README.md"; \
 		false; \
 		fi
 
