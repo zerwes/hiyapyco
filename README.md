@@ -121,8 +121,9 @@ strings or list of strings.
       - `hiyapyco.METHOD_SUBSTITUTE`: perform a merge w/ lists
             substituted (unsupported)
 - `mergelists`: boolean : with `METHOD_MERGE`, merge dictionaries at the
-   same list position when they share at least one key (default: `True`). Set it to
-   `False` to append incoming list entries that are dictionaries.
+   same list position when they share at least one key (default: `True`).
+
+   Set it to `False` to append incoming list entries that are dictionaries.
 
    For example, two cloud-init files may each define a `users` list.
    With `mergelists=True`, entries at the same position that both
@@ -165,12 +166,12 @@ strings or list of strings.
 - `failonmissingfiles`: boolean : fail if a supplied YAML file can not
     be found (default: `True`)
 - `loglevel`: int : loglevel for the hiyapyco logger; should be one of
-    the valid levels from `logging`: \'WARN\', \'ERROR\', \'DEBUG\',
-    \'INFO\', \'WARNING\', \'CRITICAL\', \'NOTSET\' (default: default of
+    the valid levels from `logging`: `WARN`, `ERROR`, `DEBUG`,
+    `INFO`, `WARNING`, `CRITICAL`, `NOTSET` (default: default of
     `logging`)
 - `loglevelmissingfiles`: int : one of the valid levels from
-    `logging`: \'WARN\', \'ERROR\', \'DEBUG\', \'INFO\', \'WARNING\',
-    \'CRITICAL\', \'NOTSET\' (default: `logging.ERROR` if
+    `logging`: `WARN`, `ERROR`, `DEBUG`, `INFO`, `WARNING`,
+    `CRITICAL`, `NOTSET` (default: `logging.ERROR` if
     `failonmissingfiles = True`, else `logging.WARN`)
 - `mergeoverride`: optional function to customize merge for primitive
     values (see [PR #76](https://github.com/zerwes/hiyapyco/pull/76).)
