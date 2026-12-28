@@ -239,8 +239,8 @@ See:
 
 As you must use interpolation as strings (PyYAML will weep if you try to
 start a value with `{{`), you can set `castinterpolated` to *True* in
-order to try to get a `best match` cast for the interpolated values.
-**The \`\`best match\`\` cast is currently only a q&d implementation and
+order to try to get a "best match" cast for the interpolated values.
+**The "best match" cast is currently only a q&d implementation and
 may not give you the expected results!**
 
 ### Ordered Dict Yaml Loader / Dumper aka. ODYLDo
