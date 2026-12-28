@@ -246,7 +246,7 @@ testsetupversion:
 testdebversion:
 	@if $$(dpkg --compare-versions $$(dpkg-parsechangelog | sed '/^Version: /!d; s/^Version: \([.0-9]*\).*/\1/g') lt $(HIYAPYCOVERSION)); then \
 		echo "debian version must be incremented to HIYAPYCOVERSION $(HIYAPYCOVERSION)"; \
-		echo "run make dch --distribution stable --newversion $(HIYAPYCOVERSION)"; \
+		echo "run 'make dch-version' after updating version in setup.py"; \
 		false; \
 		fi
 
