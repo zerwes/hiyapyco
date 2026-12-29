@@ -314,7 +314,7 @@ and not always up to date).
 
 ## License
 
-Copyright © 2014 - 2025 Klaus Zerwes
+Copyright © 2014 - 2026 Klaus Zerwes
 [zero-sys.net](https://zero-sys.net)
 
 This package is free software. This software is licensed under the terms
